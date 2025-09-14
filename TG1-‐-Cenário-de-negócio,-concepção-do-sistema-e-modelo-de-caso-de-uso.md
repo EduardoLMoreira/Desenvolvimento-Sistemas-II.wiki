@@ -68,139 +68,86 @@
 | **Admin/TI** | UC16 Gerenciar usuários e perfis; UC17 Parametrizar serviços/tabelas |
 
 ### 2.2 Descrição resumida dos casos de uso
-| ID | Nome | Resumo |
-|---|---|---|
-| UC01 | Agendar serviço | Cliente/Atendente agenda data, serviço desejado e veículo. |
-| UC02 | Check-in do veículo | Recepção confirma chegada, coleta quilometragem e queixas. |
-| UC03 | Gerar orçamento | Sistema consolida Mão de Obra + Peças + Prazo com base em diagnóstico. |
-| UC04 | Aprovar orçamento | Cliente aprova digitalmente; pode pedir ajuste ou recusar. |
-| UC05 | Emitir OS | Gera OS a partir do orçamento aprovado e encaminha à execução. |
-| UC06 | Registrar serviços | Mecânico registra tarefas, horas e testes realizados. |
-| UC07 | Solicitar/atender peças | Mecânico solicita; Almoxarife atende/baixa do estoque. |
-| UC08 | Atualizar status | “Em diagnóstico”, “Aguardando peça”, “Em execução”, “Pronto”. |
-| UC09 | Notificar cliente | Sistema envia notificações de status e aprovações pendentes. |
-| UC10 | Faturar/receber | Emite fatura, registra pagamento (cartão, PIX, etc.). |
-| UC11 | Entregar veículo | Checagem final, termo de entrega e encerramento da OS. |
-| UC12 | Relatórios | Indicadores operacionais/financeiros e histórico. |
-| UC13 | Consultar histórico | Cliente acessa serviços e notas anteriores do veículo. |
-| UC14 | Manter estoque | Cadastro, entradas/saídas, inventário e mínimos. |
-| UC15 | Pedido ao fornecedor | Integra pedido/entrega/cotação de peças. |
-| UC16 | Gerir usuários | Criar/editar perfis, redefinir senhas, permissões. |
-| UC17 | Parametrizar | Tabelas de preço, tempos padrão, integrações. |
+| ID  | Nome            | Caso de uso resumido |
+|-----|-----------------|----------------------|
+| UC01| Agendar serviço | **Cliente** agenda um serviço informando dados do veículo e data; o **Sistema** registra a solicitação. |
+| UC02| Check-in veículo| **Atendente** registra a chegada do veículo; o **Sistema** armazena quilometragem e observações. |
+| UC03| Gerar orçamento | **Atendente** solicita cálculo do serviço; o **Sistema** gera proposta com serviços, peças e prazo. |
+| UC04| Aprovar orçamento| **Cliente** avalia a proposta enviada; o **Sistema** registra aprovação, solicitação de ajuste ou recusa. |
+| UC05| Emitir OS       | **Chefe de Oficina** confirma orçamento aprovado; o **Sistema** cria a Ordem de Serviço. |
+| UC06| Registrar serviços | **Mecânico** registra serviços e horas executadas; o **Sistema** atualiza a OS. |
+| UC07| Solicitar/Atender peças | **Mecânico** solicita peças; o **Sistema** envia requisição ao almoxarife que atende e atualiza estoque. |
+| UC08| Atualizar status | **Mecânico/Atendente** atualiza o andamento da OS; o **Sistema** notifica o cliente. |
+| UC09| Notificar cliente| **Atendente/Sistema** envia notificações de status; o **Sistema** grava histórico. |
+| UC10| Faturar/Receber pagamento | **Atendente/Cliente** realiza pagamento; o **Sistema** registra recebimento e integra com gateway. |
+| UC11| Entregar veículo | **Cliente** retira veículo; o **Sistema** encerra e arquiva a OS. |
+| UC12| Relatórios      | **Chefe/Financeiro** solicita relatórios; o **Sistema** gera indicadores. |
+| UC13| Consultar histórico | **Cliente** consulta histórico do veículo; o **Sistema** apresenta registros. |
+| UC14| Manter estoque  | **Almoxarife** registra entradas/saídas; o **Sistema** mantém níveis e alerta mínimos. |
+| UC16| Gerenciar usuários | **Admin/TI** cria e altera perfis; o **Sistema** aplica permissões. |
+| UC17| Parametrizar sistema | **Admin/TI** ajusta parâmetros (tempos, preços); o **Sistema** aplica e persiste configurações. |
 
-### 2.3 **Caso de uso crítico (completo): UC04 — Aprovar orçamento**
+### 2.3 Especificação detalhada — UC04 (Aprovar orçamento)
 
-**Objetivo:** Garantir aprovação formal do cliente antes da execução, assegurando preço, prazo e escopo.
+**Objetivo:** Registrar oficialmente a aprovação do orçamento pelo cliente e disparar a emissão da OS.
 
-**Atores principais:** Cliente (primário), Atendente (de suporte).  
-**Interessados:** Chefe de Oficina, Financeiro, Mecânico.
+**Atores:** Cliente (primário), Atendente (suporte), Sistema.
 
-**Pré-condições:**
-- UC03 (Gerar orçamento) concluído e orçamento **em aberto**.
-- Cliente autenticado ou link seguro de aprovação.
+**Pré-condição:** Orçamento gerado e pendente de aprovação.
 
-**Pós-condições (sucesso):**
-- Orçamento com status **“Aprovado”** e data/hora/identificação do aprovador.
-- UC05 (Emitir OS) habilitado automaticamente.
+**Fluxo principal**
+1. Cliente acessa o orçamento (via link seguro ou área autenticada).  
+2. Cliente revisa itens, preço e prazo.  
+3. Cliente clica **Aprovar**.  
+4. Sistema registra aprovação (data/hora/identificador) e confirma ao cliente.  
+5. *Ponto de inclusão:* o passo 4 **inclui UC05 – Emitir OS** (UC04 ..> UC05 : <<include>>).
 
-**Pós-condições (falha/alternativas):**
-- Orçamento **“Recusado”** ou **“Ajuste solicitado”** com motivo registrado.
+**Fluxos alternativos**
+A1 — Cliente solicita ajuste: Cliente indica alterações → Sistema registra solicitação e marca orçamento como “Em revisão”.  
+A2 — Orçamento expirado: Se validade vencida → Sistema bloqueia aprovação e solicita novo orçamento.
 
-**Gatilho:** Cliente recebe notificação de orçamento disponível.
+**Fluxos de exceção**
+E1 — Link inválido/expirado: Sistema informa erro e solicita reenvio.  
+E2 — Falha de autenticação: Cliente não autenticado; sistema solicita recuperação/OTP.
 
-**Fluxo principal (happy path):**
-1. Sistema notifica o Cliente (e-mail/SMS/WhatsApp).
-2. Cliente acessa o orçamento (link seguro/autenticação).
-3. Sistema exibe itens de serviço, peças, mão de obra, prazos, garantia e valor total.
-4. Cliente seleciona **“Aprovar”**.
-5. Sistema registra aceite (data/hora, IP/assinatura eletrônica*) e muda status para **Aprovado**.
-6. Sistema **dispara UC05 (Emitir OS)**.
-7. Sistema envia confirmação ao Cliente e atualiza painel do Atendente/Chefe de Oficina.
+**Pontos de inclusão**
+- UC05 – Emitir OS. (UC04 inclui UC05 quando houver aprovação.)
 
-\* *Forma de aceite conforme parametrização (checkbox com termo + OTP, assinatura eletrônica, etc.).*
-
-**Fluxos alternativos:**
-- **A1 — Ajuste solicitado:** no passo 4, Cliente clica **“Solicitar ajuste”**, informa motivo → orçamento vai para **“Em revisão”** → Atendente notifica Chefe de Oficina → retorna ao passo 3 após UC03 revisado.
-- **A2 — Recusa:** Cliente clica **“Recusar”** e informa motivo → status **“Recusado”** → Atendente encerra atendimento (pode registrar follow-up).
-- **A3 — Orçamento expirado:** se ultrapassar validade → status **“Expirado”** → Atendente deve gerar novo orçamento (UC03).
-
-**Regras de negócio (exemplos):**
-- RN01: Orçamentos possuem **validade** (ex.: 7 dias corridos).
-- RN02: Itens de peça devem ter **estoque disponível** ou prazo de compra informado.
-- RN03: Mudança de preço após aprovação exige **novo orçamento**.
-
-**Exceções/Erros:**
-- E01: Link inválido/expirado → solicitar reenvio.
-- E02: Falha de autenticação → aplicar MFA ou recuperação de acesso.
-- E03: Integração de notificação indisponível → fila de reenvio e alerta ao Atendente.
-
-**Requisitos não funcionais aplicáveis:**
-- Log de auditoria do aceite (LGPD, rastreabilidade).
-- Disponibilidade alta durante horário comercial.
-- Usabilidade mobile-first para aprovação rápida.
-
-**Critérios de aceitação (BDD/Gherkin, resumo):**
-- **Dado** um orçamento válido **Quando** o cliente clica “Aprovar” **Então** o status muda para “Aprovado” e a OS é emitida.
-- **Dado** um orçamento válido **Quando** o cliente clica “Solicitar ajuste” **Então** o status muda para “Em revisão” com motivo registrado.
-- **Dado** um orçamento expirado **Quando** acessado **Então** o sistema bloqueia a aprovação e orienta a solicitar novo orçamento.
-
-### 2.4 Diagrama de Caso de Uso (UML)
+### 2.4 Diagrama de Caso de Uso
 
 ```mermaid
-graph LR
-  %% atores
-  Cliente[Cliente]
-  Atendente[Atendente]
-  Mecanico[Mecânico]
-  Chefe[Chefe de Oficina]
-  Almoxarife[Almoxarife]
-  Financeiro[Financeiro]
-  Fornecedor[Fornecedor]
-  AdminTI[Admin/TI]
-  SistemaPagamentos[Sistema de Pagamentos]
+%% Diagrama de Caso de Uso – SCMV
+usecaseDiagram
+actor Cliente
+actor Atendente
+actor Mecanico as "Mecânico"
+actor Chefe as "Chefe de Oficina"
+actor Almoxarife
+actor Financeiro
+actor Fornecedor
+actor Admin as "Admin/TI"
+actor Pagamentos as "Sistema de Pagamentos"
 
-  subgraph SCMV [SCMV - Oficina Mecânica]
-    direction TB
-    UC01((Agendar serviço))
-    UC02((Check-in do veículo))
-    UC03((Gerar orçamento))
-    UC04((Aprovar orçamento))
-    UC05((Emitir OS))
-    UC06((Registrar serviços))
-    UC07((Solicitar/Atender peças))
-    UC08((Atualizar status))
-    UC09((Notificar cliente))
-    UC10((Faturar/Receber pagamento))
-    UC11((Entregar veículo))
-    UC12((Relatórios))
-    UC13((Consultar histórico))
-    UC14((Manter estoque))
-    UC16((Gerenciar usuários))
-    UC17((Parametrizar sistema))
-  end
-
-  %% ligações ator -> caso de uso
-  Cliente --> UC01
-  Atendente --> UC01
-  Atendente --> UC02
-  Atendente --> UC03
-  Cliente --> UC04
-  UC03 --> UC04
-  Chefe --> UC05
-  UC04 --> UC05
-  Mecanico --> UC06
-  Mecanico --> UC08
-  Mecanico --> UC07
-  Almoxarife --> UC07
-  Atendente --> UC08
-  Atendente --> UC09
-  Cliente --> UC10
-  Atendente --> UC10
-  SistemaPagamentos --> UC10
-  Cliente --> UC11
-  Chefe --> UC12
-  Financeiro --> UC12
-  Cliente --> UC13
-  Almoxarife --> UC14
-  AdminTI --> UC16
-  AdminTI --> UC17
+Cliente --> (Agendar serviço)
+Atendente --> (Agendar serviço)
+Atendente --> (Check-in do veículo)
+Atendente --> (Gerar orçamento)
+Cliente --> (Aprovar orçamento)
+(Aprovar orçamento) ..> (Emitir OS) : <<include>>
+Chefe --> (Emitir OS)
+Mecânico --> (Registrar serviços)
+Mecânico --> (Solicitar/Atender peças)
+Almoxarife --> (Solicitar/Atender peças)
+Mecânico --> (Atualizar status)
+Atendente --> (Atualizar status)
+Atendente --> (Notificar cliente)
+Cliente --> (Faturar/Receber pagamento)
+Atendente --> (Faturar/Receber pagamento)
+Pagamentos --> (Faturar/Receber pagamento)
+Cliente --> (Entregar veículo)
+Chefe --> (Relatórios)
+Financeiro --> (Relatórios)
+Cliente --> (Consultar histórico)
+Almoxarife --> (Manter estoque)
+Admin --> (Gerenciar usuários)
+Admin --> (Parametrizar sistema)
