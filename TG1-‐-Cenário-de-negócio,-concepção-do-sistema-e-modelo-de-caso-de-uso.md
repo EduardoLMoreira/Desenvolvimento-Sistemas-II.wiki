@@ -115,39 +115,4 @@ E2 — Falha de autenticação: Cliente não autenticado; sistema solicita recup
 
 ### 2.4 Diagrama de Caso de Uso
 
-```mermaid
-%% Diagrama de Caso de Uso – SCMV
-usecaseDiagram
-actor Cliente
-actor Atendente
-actor Mecanico as "Mecânico"
-actor Chefe as "Chefe de Oficina"
-actor Almoxarife
-actor Financeiro
-actor Fornecedor
-actor Admin as "Admin/TI"
-actor Pagamentos as "Sistema de Pagamentos"
-
-Cliente --> (Agendar serviço)
-Atendente --> (Agendar serviço)
-Atendente --> (Check-in do veículo)
-Atendente --> (Gerar orçamento)
-Cliente --> (Aprovar orçamento)
-(Aprovar orçamento) ..> (Emitir OS) : <<include>>
-Chefe --> (Emitir OS)
-Mecânico --> (Registrar serviços)
-Mecânico --> (Solicitar/Atender peças)
-Almoxarife --> (Solicitar/Atender peças)
-Mecânico --> (Atualizar status)
-Atendente --> (Atualizar status)
-Atendente --> (Notificar cliente)
-Cliente --> (Faturar/Receber pagamento)
-Atendente --> (Faturar/Receber pagamento)
-Pagamentos --> (Faturar/Receber pagamento)
-Cliente --> (Entregar veículo)
-Chefe --> (Relatórios)
-Financeiro --> (Relatórios)
-Cliente --> (Consultar histórico)
-Almoxarife --> (Manter estoque)
-Admin --> (Gerenciar usuários)
-Admin --> (Parametrizar sistema)
+![caso-uso (//www.plantuml.com/plantuml/png/VPJDRXCn483lVefHBWM9jDaqJNzKLQqYYZYKLYrmDzv9QhfhX_5iLO5u6BZqnAdY2VR5yDenIHpe9ShCVFFlsLF7ahYfAr7Xb84ja9xTCfIQKB6sHhWxRUQIP0tbN4EnDn12AhO4aqgZOLn8PuocN94lK4cZbGNfeEU5zcSdzPBlBKuncEA_4k5ogfKsCX5dLMqV9Ebf2dZkZKQX9fiKbWmgB2qbbxBM9WGD_tRUlqt1hkHCrcZOkc2-qOwnbZxhYgKdHDUoDBCAFJAv-0ZzL1Ia1cGFlWc0ng6I3k73P534X3FVlIHmIFUwVRIzTMYOMbLtVMsWj72FxI_LL3cu6y0tI9B0KliOQykWKKmv9tl_7BONiDUrParmUPDPny5wZJFjc5OgTnct7oTcAwqqIzg9UoQOeq-RmmUnCcvafRzsGLboaqE70NfdMVlXUaZ5TxHE5OD0dNj_ybclKU6dBcjQLqONiLV3X3D9_vbkCLpqN4bkdqZdlHPn-XDhN5En9BZLBe0g3nGtS24D8m4wjb-QlFvnsYGQfILvKzF--4VEED-hxi2GAKujFi-U-2x45ZXaJr3unQv1a6m9lG0-XdLGeezdnU8SeTy_2UzIn4qzhnfkgdRpI2CHRZI9U-BlDIVLU5Erlwaw4CkRNc8R-GysLOTPISKWOu9gvSYJBlShrbefXcBvKLdgCf_TpRABaGXVc2IEryNzRcs4bMmVszyOjxQ-h2DWaWe_orA2iZMWOoHidrZFBHmVQwEgfiIJ4n6kVNix3XwErcnRy4AMMcbhC20nZMsOh5jayyyId4zJmy9j1n-wmRq2V3WAoqx1H-l1uQKuzLnJLty0)
