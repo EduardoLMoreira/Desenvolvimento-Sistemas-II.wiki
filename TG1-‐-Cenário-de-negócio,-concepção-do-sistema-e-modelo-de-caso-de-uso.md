@@ -50,9 +50,7 @@
 - **Escalabilidade**: suportar crescimento linear de usuários/OS/mês.
 - **Interoperabilidade**: APIs REST para pagamentos, notas e fornecedores.
 - **Manutenibilidade**: cobertura de testes ≥ 70%; CI/CD; logs estruturados.
-
 ---
-
 ## 2) Modelo de caso de uso
 
 ### 2.1 Casos de uso por ator
@@ -90,11 +88,8 @@
 ### 2.3 Especificação detalhada — UC04 (Aprovar orçamento)
 
 **Objetivo:** Registrar oficialmente a aprovação do orçamento pelo cliente e disparar a emissão da OS.
-
 **Atores:** Cliente (primário), Atendente (suporte), Sistema.
-
 **Pré-condição:** Orçamento gerado e pendente de aprovação.
-
 **Fluxo principal**
 1. Cliente acessa o orçamento (via link seguro ou área autenticada).  
 2. Cliente revisa itens, preço e prazo.  
@@ -103,12 +98,12 @@
 5. *Ponto de inclusão:* o passo 4 **inclui UC05 – Emitir OS** (UC04 ..> UC05 : <<include>>).
 
 **Fluxos alternativos**
-A1 — Cliente solicita ajuste: Cliente indica alterações → Sistema registra solicitação e marca orçamento como “Em revisão”.  
-A2 — Orçamento expirado: Se validade vencida → Sistema bloqueia aprovação e solicita novo orçamento.
+A1. — Cliente solicita ajuste: Cliente indica alterações → Sistema registra solicitação e marca orçamento como “Em revisão”.  
+A2. — Orçamento expirado: Se validade vencida → Sistema bloqueia aprovação e solicita novo orçamento.
 
 **Fluxos de exceção**
-E1 — Link inválido/expirado: Sistema informa erro e solicita reenvio.  
-E2 — Falha de autenticação: Cliente não autenticado; sistema solicita recuperação/OTP.
+E1. — Link inválido/expirado: Sistema informa erro e solicita reenvio.  
+E2. — Falha de autenticação: Cliente não autenticado; sistema solicita recuperação/OTP.
 
 **Pontos de inclusão**
 - UC05 – Emitir OS. (UC04 inclui UC05 quando houver aprovação.)
