@@ -110,4 +110,4 @@ E2. — Falha de autenticação: Cliente não autenticado; sistema solicita recu
 
 ### 2.4 Diagrama de Caso de Uso
 
-<img width="1100" height="1808" alt="caso-uso" src="https://github.com/user-attachments/assets/6759e82b-8df3-4f02-b303-3bec3a3a0fba" />
+<img width="956" height="1700" alt="caso-uso" src="https://github.com/user-attachments/assets/6759e82b-8df3-4f02-b303-3bec3a3a0fba" />
