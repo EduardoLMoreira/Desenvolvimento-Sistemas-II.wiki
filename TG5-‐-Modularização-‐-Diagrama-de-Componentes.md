@@ -18,7 +18,7 @@ O SCMV adota uma arquitetura em camadas, distribuindo a responsabilidade do sist
 
 ### 3. Diagrama de Componentes SCMV
 
-<img width="444" height="666" alt="image" src="https://github.com/user-attachments/assets/f8143668-c1e4-4d10-8d25-537c7551584e" />
+<img width="480" height="672" alt="image" src="https://github.com/user-attachments/assets/f8143668-c1e4-4d10-8d25-537c7551584e" />
 
 
 ### 4. Justificativa das Dependências
