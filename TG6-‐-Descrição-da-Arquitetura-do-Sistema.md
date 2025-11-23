@@ -21,7 +21,7 @@ O sistema é dividido em 4 pacotes (ou *namespaces*) principais:
 
 O diagrama abaixo ilustra a relação hierárquica e as dependências entre os pacotes do SCMV.
 
-[INSERIR IMAGEM DO DIAGRAMA DE PACOTES AQUI]
+<img width="520" height="810" alt="image" src="https://github.com/user-attachments/assets/0366471f-deef-4bd0-9bdb-1df05b3f4194" />
 
 ### 4. Regra de Dependência
 
