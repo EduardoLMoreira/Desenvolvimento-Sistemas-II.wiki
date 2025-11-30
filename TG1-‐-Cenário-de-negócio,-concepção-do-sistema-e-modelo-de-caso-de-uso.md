@@ -35,7 +35,7 @@
 - **Atendente/Recepção**: agenda, realiza check-in, abre OS, comunica o cliente.
 - **Mecânico**: registra diagnóstico, serviços executados e horas.
 - **Chefe de Oficina**: prioriza filas, aprova OS, monitora SLA.
-- **Almoxarife**: controla estoque, atende requisições, recebe compras.
+- **Almoxarifado**: controla estoque, atende requisições, recebe compras.
 - **Financeiro/ Caixa**: emite fatura, registra recebimento, concilia.
 - **Fornecedor**: fornece peças sob demanda e integra cotações/entregas.
 - **Gerente/Proprietário**: acompanha indicadores e define preços/pacotes.
@@ -60,7 +60,7 @@
 | **Atendente** | UC01 Agendar serviço; UC02 Check-in do veículo; UC03 Gerar orçamento; UC05 Emitir OS; UC08 Atualizar status; UC09 Notificar cliente; UC10 Faturar e receber |
 | **Mecânico** | UC06 Registrar serviços realizados; UC07 Solicitar peças/estoque; UC08 Atualizar status |
 | **Chefe de Oficina** | UC05 Emitir/autorizar OS; UC12 Gerar relatórios |
-| **Almoxarife** | UC07 Atender requisição de peças; UC14 Manter cadastro/estoque |
+| **Almoxarifado** | UC07 Atender requisição de peças; UC14 Manter cadastro/estoque |
 | **Financeiro** | UC10 Faturar/receber; UC12 Relatórios financeiros |
 | **Fornecedor** | UC15 Atender pedidos de compra (integração) |
 | **Admin/TI** | UC16 Gerenciar usuários e perfis; UC17 Parametrizar serviços/tabelas |
@@ -81,7 +81,7 @@
 | UC11| Entregar veículo | **Cliente** retira veículo; o **Sistema** encerra e arquiva a OS. |
 | UC12| Relatórios      | **Chefe/Financeiro** solicita relatórios; o **Sistema** gera indicadores. |
 | UC13| Consultar histórico | **Cliente** consulta histórico do veículo; o **Sistema** apresenta registros. |
-| UC14| Manter estoque  | **Almoxarife** registra entradas/saídas; o **Sistema** mantém níveis e alerta mínimos. |
+| UC14| Manter estoque  | **Almoxarifado** registra entradas/saídas; o **Sistema** mantém níveis e alerta mínimos. |
 | UC16| Gerenciar usuários | **Admin/TI** cria e altera perfis; o **Sistema** aplica permissões. |
 | UC17| Parametrizar sistema | **Admin/TI** ajusta parâmetros (tempos, preços); o **Sistema** aplica e persiste configurações. |
 
@@ -90,24 +90,27 @@
 **Objetivo:** Registrar oficialmente a aprovação do orçamento pelo cliente e disparar a emissão da OS.
 **Atores:** Cliente (primário), Atendente (suporte), Sistema.
 **Pré-condição:** Orçamento gerado e pendente de aprovação.
-**Fluxo principal**
-1. Cliente acessa o orçamento (via link seguro ou área autenticada).  
-2. Cliente revisa itens, preço e prazo.  
-3. Cliente clica **Aprovar**.  
-4. Sistema registra aprovação (data/hora/identificador) e confirma ao cliente.  
-5. *Ponto de inclusão:* o passo 4 **inclui UC05 – Emitir OS** (UC04 ..> UC05 : <<include>>).
+
+| Cliente/Ator | Sistema |
+| :--- | :--- |
+| 1. Cliente acessa o orçamento (via link seguro ou área autenticada). | 2. **Sistema** valida o link e exibe o orçamento detalhado (serviços, peças, valor total e prazo). |
+| 3. Cliente revisa itens, preço e prazo. | |
+| 4. Cliente clica em **Aprovar Orçamento**. | 5. **Sistema** realiza a verificação de validade do orçamento (data). |
+| | 6. **Sistema** registra a aprovação no banco de dados, marcando o orçamento como 'Aprovado'. |
+| | 7. **Sistema** envia a confirmação de aprovação por e-mail/SMS ao Cliente. |
+| | 8. **Sistema** aciona o fluxo de emissão da OS. |
+| Ponto de inclusão: o passo 8 **inclui UC05 – Emitir OS**. (UC04 **$\rightarrow$** UC05 : <<include>>). | |
 
 **Fluxos alternativos**
-A1. — Cliente solicita ajuste: Cliente indica alterações → Sistema registra solicitação e marca orçamento como “Em revisão”.  
-A2. — Orçamento expirado: Se validade vencida → Sistema bloqueia aprovação e solicita novo orçamento.
+A1. — Cliente solicita ajuste:
+Cliente indica alterações → **Sistema** registra a requisição de ajuste e marca o orçamento como “Em revisão”.
+A2. — Orçamento expirado:
+Se validade vencida → **Sistema** bloqueia a aprovação e notifica o Cliente para entrar em contato com o Atendente para um novo orçamento.
 
 **Fluxos de exceção**
-E1. — Link inválido/expirado: Sistema informa erro e solicita reenvio.  
-E2. — Falha de autenticação: Cliente não autenticado; sistema solicita recuperação/OTP.
-
-**Pontos de inclusão**
-- UC05 – Emitir OS. (UC04 inclui UC05 quando houver aprovação.)
+E1. — Link inválido/expirado: **Sistema** informa erro e solicita reenvio.
+E2. — Falha de autenticação: Cliente não autenticado; **Sistema** solicita recuperação/OTP.
 
 ### 2.4 Diagrama de Caso de Uso
 
-<img width="956" height="1700" alt="caso-uso" src="https://github.com/user-attachments/assets/6759e82b-8df3-4f02-b303-3bec3a3a0fba" />
+<img width="956" height="776" alt="caso-uso" src="https://github.com/user-attachments/assets/e8361de3-5837-4614-95b9-d9ba77274e66" />
