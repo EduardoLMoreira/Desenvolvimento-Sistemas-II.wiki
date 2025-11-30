@@ -95,21 +95,25 @@
 -- | --
 | 1. Cliente acessa o orçamento (via link seguro ou área autenticada). | 2. **Sistema** valida o acesso, consulta o **Repositório** (TG6), recupera o objeto **Orçamento** (TG2) e exibe o orçamento detalhado (serviços, peças, valor total e prazo) na **UI** (TG5).|
 |3. Cliente revisa itens, preço e prazo. | |
-|4. Cliente clica em Aprovar Orçamento. | 5. Sistema (via Controller/TG4) recebe a requisição, e verifica a validade do orçamento (RNF).|
- | | 6. Sistema registra a aprovação no objeto (Domínio) e persiste a alteração no Repositório (TG6), marcando o orçamento como 'Aprovado'.|
- | | 7. Sistema envia a confirmação de aprovação por e-mail/SMS ao Cliente.|
- | | 8. Sistema aciona o fluxo de emissão da OS.|
-|Ponto de inclusão: o passo 8 inclui UC05 – Emitir OS. (UC04 $\rightarrow$ UC05 : <<include>>). | |
+|4. Cliente clica em **Aprovar Orçamento**. | 5. **Sistema** (via **Controller**/TG4) recebe a requisição, e verifica a **validade** do orçamento (RNF).|
+| | 6. **Sistema** registra a aprovação no objeto (**Domínio**) e persiste a alteração no **Repositório** (TG6), marcando o orçamento como 'Aprovado'.|
+| | 7. **Sistema** envia a confirmação de aprovação por e-mail/SMS ao Cliente.|
+| | 8. **Sistema** aciona o fluxo de emissão da OS.|
+|Ponto de inclusão: o passo 8 **inclui UC05 – Emitir OS**. (UC04 → UC05 : <<include>>). | |
 
 **Fluxos alternativos**
-A1. — Cliente solicita ajuste:
-Cliente indica alterações → **Sistema** registra a requisição de ajuste e marca o orçamento como “Em revisão”.
-A2. — Orçamento expirado:
-Se validade vencida → **Sistema** bloqueia a aprovação e notifica o Cliente para entrar em contato com o Atendente para um novo orçamento.
+
+| ID | Descrição |
+-- | --
+|**A1. — Cliente solicita ajuste:** | Cliente indica alterações → **Sistema** registra a requisição de ajuste e marca o orçamento como “Em revisão”, notificando o Atendente.|
+|**A2. — Orçamento expirado:** | Se validade vencida (Passo 5) → **Sistema** bloqueia a aprovação e notifica o Cliente para entrar em contato com o Atendente para um novo orçamento.|
 
 **Fluxos de exceção**
-E1. — Link inválido/expirado: **Sistema** informa erro e solicita reenvio.
-E2. — Falha de autenticação: Cliente não autenticado; **Sistema** solicita recuperação/OTP.
+
+| ID | Descrição |
+-- | --
+|**E1. — Falha de Persistência:** | Se o **Sistema** falhar ao salvar a aprovação (Passo 6) → **Sistema** reverte o estado, exibe erro ao Cliente e dispara um alerta de falha no logging (Infraestrutura/TG5).|
+|**E2. — Acesso Inválido: **| Se a validação no Passo 2 falhar → **Sistema** informa erro ('Acesso não autorizado') e encerra a interação|
 
 ### 2.4 Diagrama de Caso de Uso
 
