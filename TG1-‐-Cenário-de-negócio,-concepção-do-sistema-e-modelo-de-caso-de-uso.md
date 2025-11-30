@@ -117,4 +117,4 @@
 
 ### 2.4 Diagrama de Caso de Uso
 
-<img width="956" height="776" alt="caso-uso" src="https://github.com/user-attachments/assets/e8361de3-5837-4614-95b9-d9ba77274e66" />
+<img width="810" height="1567" alt="image" src="https://github.com/user-attachments/assets/4e11b6e4-d61a-4d85-8d72-c90b915c629f" />
