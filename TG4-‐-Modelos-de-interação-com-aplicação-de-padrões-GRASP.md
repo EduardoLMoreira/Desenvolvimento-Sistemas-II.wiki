@@ -2,7 +2,7 @@
 
 ### Diagrama de Sequência de Projeto: UC03 — Criação de Ordem de Serviço
 
-<img width="1020" height="453"" alt="image" src="https://github.com/user-attachments/assets/35fd8c86-92bf-4a80-ba60-3504de97e322" />
+<img width="1020" height="453" alt="image" src="https://github.com/user-attachments/assets/b151545c-77b2-4d4e-b8f3-d415dd5e58a4" />
 
 #### Fluxo do Evento `criarOS(dados)` (Métodos de Projeto):
 
