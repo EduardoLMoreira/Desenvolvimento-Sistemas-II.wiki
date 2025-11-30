@@ -3,11 +3,11 @@
 <img width="1020" height="191" alt="image" src="https://github.com/user-attachments/assets/106edb6d-0751-4101-979c-be3cf3e3b4c8" />
 
 ## Prototipação:
-### Tela Inicial
-| Elemento Principal | Funcionalidade ||
+### Tela Login
+| Elemento Principal | Funcionalidade | Prototipo |
 |---|---|---|
 | **Campos de Credenciais** | Usuário (ou E-mail/Login) e Senha. Elementos para a autenticação do usuário. ||
-| **Botão "Entrar"** | Aciona o processo de autenticação (RNF de Segurança) e, se bem-sucedido, direciona para a Tela Inicial. |<img width="420" height="600" alt="image" src="https://github.com/user-attachments/assets/08bd4878-6f6c-41bf-bac6-43325784e415" />|
+| **Botão "Entrar"** | Aciona o processo de autenticação (RNF de Segurança) e, se bem-sucedido, direciona para a Tela Inicial. |<img width="350" height="583" alt="image" src="https://github.com/user-attachments/assets/08bd4878-6f6c-41bf-bac6-43325784e415" />|
 | **Botão "Esqueci minha senha"** | Permite ao usuário recuperar acesso, geralmente via e-mail (função de suporte à segurança). ||
 
 
