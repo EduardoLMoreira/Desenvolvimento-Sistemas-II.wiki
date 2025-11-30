@@ -5,7 +5,8 @@
 ## Prototipação:
 ### Tela de Login
 | Elemento Principal | Funcionalidade |
-| *Campos de Credenciais** | Usuário (ou E-mail/Login) e Senha. Elementos essenciais para a autenticação do usuário. |
+|---|---|
+| **Campos de Credenciais** | Usuário (ou E-mail/Login) e Senha. Elementos essenciais para a autenticação do usuário. |
 | **Botão "Entrar"** | Aciona o processo de autenticação (RNF de Segurança) e, se bem-sucedido, direciona para a Tela Inicial. |
 | **Botão "Esqueci minha senha"** | Permite ao usuário recuperar acesso, geralmente via e-mail (função de suporte à segurança). | <img width="420" height="600" alt="image" src="https://github.com/user-attachments/assets/08bd4878-6f6c-41bf-bac6-43325784e415" />
 
