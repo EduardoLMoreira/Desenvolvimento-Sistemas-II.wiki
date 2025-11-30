@@ -7,7 +7,7 @@
 | Elemento Principal | Funcionalidade | Prototipo |
 |---|---|---|
 | **Campos de Credenciais** | Usuário (ou E-mail/Login) e Senha. Elementos para a autenticação do usuário. ||
-| **Botão "Entrar"** | Aciona o processo de autenticação (RNF de Segurança) e, se bem-sucedido, direciona para a Tela Inicial. |<img width="350" height="583" alt="image" src="https://github.com/user-attachments/assets/08bd4878-6f6c-41bf-bac6-43325784e415" />|
+| **Botão "Entrar"** | Aciona o processo de autenticação (RNF de Segurança) e, se bem-sucedido, direciona para a Tela Inicial. |<img width="350" height="437" alt="image" src="https://github.com/user-attachments/assets/08bd4878-6f6c-41bf-bac6-43325784e415" />|
 | **Botão "Esqueci minha senha"** | Permite ao usuário recuperar acesso, geralmente via e-mail (função de suporte à segurança). ||
 
 
