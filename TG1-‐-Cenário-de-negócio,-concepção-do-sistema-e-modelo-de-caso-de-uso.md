@@ -89,17 +89,17 @@
 
 **Objetivo:** Registrar oficialmente a aprovação do orçamento pelo cliente e disparar a emissão da OS.
 **Atores:** Cliente (primário), Atendente (suporte), Sistema.
-**Pré-condição:** Orçamento gerado e pendente de aprovação.
+**Pré-condição:** Um Orçamento (objeto do Domínio - TG2) deve ter sido gerado (via UC03) e seu status deve ser 'Pendente de Aprovação' no sistema. O Cliente recebeu um link de acesso ou notificação.
 
 | Cliente/Ator | Sistema |
-| :--- | :--- |
-| 1. Cliente acessa o orçamento (via link seguro ou área autenticada). | 2. **Sistema** valida o link e exibe o orçamento detalhado (serviços, peças, valor total e prazo). |
-| 3. Cliente revisa itens, preço e prazo. | |
-| 4. Cliente clica em **Aprovar Orçamento**. | 5. **Sistema** realiza a verificação de validade do orçamento (data). |
-| | 6. **Sistema** registra a aprovação no banco de dados, marcando o orçamento como 'Aprovado'. |
-| | 7. **Sistema** envia a confirmação de aprovação por e-mail/SMS ao Cliente. |
-| | 8. **Sistema** aciona o fluxo de emissão da OS. |
-| Ponto de inclusão: o passo 8 **inclui UC05 – Emitir OS**. (UC04 **$\rightarrow$** UC05 : <<include>>). | |
+-- | --
+| 1. Cliente acessa o orçamento (via link seguro ou área autenticada). | 2. **Sistema** valida o acesso, consulta o **Repositório** (TG6), recupera o objeto **Orçamento** (TG2) e exibe o orçamento detalhado (serviços, peças, valor total e prazo) na **UI** (TG5).|
+|3. Cliente revisa itens, preço e prazo. | |
+|4. Cliente clica em Aprovar Orçamento. | 5. Sistema (via Controller/TG4) recebe a requisição, e verifica a validade do orçamento (RNF).|
+ | | 6. Sistema registra a aprovação no objeto (Domínio) e persiste a alteração no Repositório (TG6), marcando o orçamento como 'Aprovado'.|
+ | | 7. Sistema envia a confirmação de aprovação por e-mail/SMS ao Cliente.|
+ | | 8. Sistema aciona o fluxo de emissão da OS.|
+|Ponto de inclusão: o passo 8 inclui UC05 – Emitir OS. (UC04 $\rightarrow$ UC05 : <<include>>). | |
 
 **Fluxos alternativos**
 A1. — Cliente solicita ajuste:
